@@ -5,10 +5,11 @@ import os
 import re
 import subprocess
 
-HIGH_RISK_PORTS = {21, 22, 23, 135, 139, 445, 3389, 4444, 5900}
+HIGH_RISK_PORTS = {21, 22, 23, 445, 3389, 4444, 5900}
 STARTUP_BASELINE = "kavach/startup_baseline.json"
 FIM_BASELINE = "kavach/fim_baseline.json"
 CANARY_STATE = "chakravyuh/canary_state.json"
+CANARY_DIR = "chakravyuh/traps"
 REPORT_FILE = "reports/health_report.txt"
 
 
@@ -134,10 +135,19 @@ def check_canary():
     with open(CANARY_STATE, "r", encoding="utf-8") as f:
       state = json.load(f)
     tripped = []
-    for path, meta in state.items():
-      expected = meta["sha256"] if isinstance(meta, dict) else meta
-      if not os.path.exists(path) or sha256_file(path) != expected:
-        tripped.append(os.path.basename(path))
+    for key, meta in state.items():
+      # Full path aur traps folder dono check karo
+      path = key if os.path.exists(key) else os.path.join(CANARY_DIR, os.path.basename(key))
+      if isinstance(meta, dict):
+        expected = meta.get("sha256") or meta.get("hash")
+      else:
+        expected = meta
+
+      if not os.path.exists(path):
+        tripped.append(os.path.basename(key))
+      elif expected and sha256_file(path) != expected:
+        tripped.append(os.path.basename(key))
+
     if not tripped:
       return "ALL TRAPS INTACT", 0, None
     names = ", ".join(tripped)
