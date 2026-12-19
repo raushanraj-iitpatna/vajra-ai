@@ -1,0 +1,20 @@
+# Secrets & Keys
+.env
+*.pem
+*.key
+credentials.json
+
+# Private Logs, Reports & Baselines
+*.log
+*.jsonl
+*_baseline.json
+vajra_ai_prompt.txt
+reports/
+
+# Deception Trap State & Decoys
+chakravyuh/traps/
+chakravyuh/canary_state.json
+
+# Python Cache
+__pycache__/
+*.pyc
