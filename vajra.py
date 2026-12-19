@@ -19,7 +19,7 @@ def check_firewall():
 
 def show_menu():
   print("\n" + "=" * 50)
-  print("        VAJRA AI v0.2.1 — UNIFIED CONSOLE")
+  print("        VAJRA AI v0.2.2 — UNIFIED CONSOLE")
   print("=" * 50)
   print("  1.  Live Network Monitor   (NetPulse v0.05)")
   print("  2.  Log Risk Analyzer      (analyzer.py)")
@@ -42,13 +42,14 @@ def show_menu():
   print("  19. Layer 3 Auto-Analyst   (netpulse/ai_analyst.py)")
   print("  20. Web Header Audit       (astra/web_audit.py)")
   print("  21. One-Click Full Scan    (run_all.py)")
+  print("  22. HTML Security Dashboard(dashboard_gen.py)")
   print("  0.  Exit")
   print("=" * 50)
 
 
 while True:
   show_menu()
-  choice = input("Select option (0-21): ").strip()
+  choice = input("Select option (0-22): ").strip()
 
   if choice == "1":
     run_script("netpulse/netpulse.py")
@@ -92,8 +93,10 @@ while True:
     run_script("astra/web_audit.py")
   elif choice == "21":
     run_script("run_all.py")
+  elif choice == "22":
+    run_script("dashboard_gen.py")
   elif choice == "0":
     print("\nVajra AI closed. Stay sharp!")
     break
   else:
-    print("\nInvalid option! Please enter a number from 0 to 21.")
+    print("\nInvalid option! Please enter a number from 0 to 22.")

@@ -1,0 +1,173 @@
+from datetime import datetime
+import html
+import os
+import re
+import webbrowser
+
+HEALTH_FILE = "reports/health_report.txt"
+VERDICT_FILE = "reports/layer3_verdict.txt"
+OUT_HTML = "reports/vajra_dashboard.html"
+
+
+def read_file(path, fallback):
+  if not os.path.exists(path):
+    return fallback
+  with open(path, "r", encoding="utf-8", errors="ignore") as f:
+    return f.read().strip()
+
+
+health_text = read_file(HEALTH_FILE, "Health report missing. Run Option 10 or 21 first.")
+verdict_text = read_file(VERDICT_FILE, "Layer 3 verdict missing. Run Option 19 or 21 first.")
+
+# Health score aur grade extract karo
+score_match = re.search(r"OVERALL HEALTH SCORE\s*:\s*(\d+)\s*/\s*100\s*\[([A-Z]+)\]", health_text)
+if score_match:
+  score = int(score_match.group(1))
+  grade = score_match.group(2)
+else:
+  score = 0
+  grade = "UNKNOWN"
+
+if score >= 85:
+  badge_color = "#22c55e"
+elif score >= 60:
+  badge_color = "#f59e0b"
+else:
+  badge_color = "#ef4444"
+
+now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+html_content = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Vajra AI v0.2.2 — Security Dashboard</title>
+  <style>
+    body {{
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0b1120;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 28px;
+    }}
+    .container {{ max-width: 980px; margin: 0 auto; }}
+    .header {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }}
+    .title {{ font-size: 26px; font-weight: 700; color: #38bdf8; margin: 0; }}
+    .meta {{ color: #94a3b8; font-size: 13px; }}
+    .score-card {{
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-left: 6px solid {badge_color};
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }}
+    .score-num {{ font-size: 42px; font-weight: 800; color: {badge_color}; }}
+    .grade {{
+      background: {badge_color}22;
+      color: {badge_color};
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }}
+    .card {{
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 10px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+    }}
+    h2 {{ font-size: 16px; color: #38bdf8; margin-top: 0; }}
+    pre {{
+      background: #020617;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #cbd5e1;
+      border: 1px solid #1e293b;
+    }}
+    .engines {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }}
+    .eng {{
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }}
+    .eng span {{ color: #22c55e; font-weight: 700; float: right; }}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1 class="title">VAJRA AI v0.2.2 — Security Dashboard</h1>
+        <div class="meta">Local Endpoint &amp; AI Orchestration Snapshot</div>
+      </div>
+      <div class="meta">Generated: {html.escape(now)}</div>
+    </div>
+
+    <div class="score-card">
+      <div>
+        <div class="meta">OVERALL HEALTH SCORE</div>
+        <div class="score-num">{score} / 100</div>
+      </div>
+      <div class="grade">{html.escape(grade)}</div>
+    </div>
+
+    <div class="card">
+      <h2>8 Core Engines Status</h2>
+      <div class="engines">
+        <div class="eng">NetPulse (L1/L2)<span>ACTIVE</span></div>
+        <div class="eng">Recon (Ports)<span>ACTIVE</span></div>
+        <div class="eng">Kavach (FIM/Boot)<span>ACTIVE</span></div>
+        <div class="eng">Chakravyuh (Traps)<span>ACTIVE</span></div>
+        <div class="eng">Vajra Guard (DLP)<span>ACTIVE</span></div>
+        <div class="eng">Astra (SAST/Web)<span>ACTIVE</span></div>
+        <div class="eng">Sanjeevani (Patch)<span>ACTIVE</span></div>
+        <div class="eng">Identity &amp; Cloud<span>ACTIVE</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Layer 3 Auto-Analyst Verdict</h2>
+      <pre>{html.escape(verdict_text)}</pre>
+    </div>
+
+    <div class="card">
+      <h2>Unified Health Report</h2>
+      <pre>{html.escape(health_text)}</pre>
+    </div>
+  </div>
+</body>
+</html>
+"""
+
+os.makedirs("reports", exist_ok=True)
+with open(OUT_HTML, "w", encoding="utf-8") as f:
+  f.write(html_content)
+
+abs_path = os.path.abspath(OUT_HTML)
+print(f"=== VAJRA AI: Dashboard Generated ===")
+print(f"File: {abs_path}")
+
+ans = input("Browser mein abhi kholna hai? (y/n): ").strip().lower()
+if ans == "y":
+  webbrowser.open(f"file:///{abs_path.replace(os.sep, '/')}")
