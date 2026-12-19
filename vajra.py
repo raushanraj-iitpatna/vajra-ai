@@ -19,7 +19,7 @@ def check_firewall():
 
 def show_menu():
   print("\n" + "=" * 50)
-  print("        VAJRA AI v0.2.3 — UNIFIED CONSOLE")
+  print("        VAJRA AI v0.2.4 — UNIFIED CONSOLE")
   print("=" * 50)
   print("  1.  Live Network Monitor   (NetPulse v0.05)")
   print("  2.  Log Risk Analyzer      (analyzer.py)")
@@ -44,13 +44,14 @@ def show_menu():
   print("  21. One-Click Full Scan    (run_all.py)")
   print("  22. HTML Security Dashboard(dashboard_gen.py)")
   print("  23. Safe Auto-Patcher      (sanjeevani/auto_remediate.py)")
+  print("  24. Defender & UAC Audit   (kavach/defender_check.py)")
   print("  0.  Exit")
   print("=" * 50)
 
 
 while True:
   show_menu()
-  choice = input("Select option (0-23): ").strip()
+  choice = input("Select option (0-24): ").strip()
 
   if choice == "1":
     run_script("netpulse/netpulse.py")
@@ -98,8 +99,10 @@ while True:
     run_script("dashboard_gen.py")
   elif choice == "23":
     run_script("sanjeevani/auto_remediate.py")
+  elif choice == "24":
+    run_script("kavach/defender_check.py")
   elif choice == "0":
     print("\nVajra AI closed. Stay sharp!")
     break
   else:
-    print("\nInvalid option! Please enter a number from 0 to 23.")
+    print("\nInvalid option! Please enter a number from 0 to 24.")
