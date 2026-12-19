@@ -93,7 +93,7 @@ html_content = f"""<!DOCTYPE html>
       background: #020617;
       padding: 14px;
       border-radius: 8px;
-      overflow-x: auto;
+      white-space: pre-wrap;
       font-size: 13px;
       line-height: 1.5;
       color: #cbd5e1;
