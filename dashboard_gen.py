@@ -4,6 +4,7 @@ import os
 import re
 import webbrowser
 
+VERSION = "v0.2.5"
 HEALTH_FILE = "reports/health_report.txt"
 VERDICT_FILE = "reports/layer3_verdict.txt"
 OUT_HTML = "reports/vajra_dashboard.html"
@@ -16,11 +17,17 @@ def read_file(path, fallback):
     return f.read().strip()
 
 
-health_text = read_file(HEALTH_FILE, "Health report missing. Run Option 10 or 21 first.")
-verdict_text = read_file(VERDICT_FILE, "Layer 3 verdict missing. Run Option 19 or 21 first.")
+health_text = read_file(
+    HEALTH_FILE, "Health report missing. Run Option 10 or 21 first."
+)
+verdict_text = read_file(
+    VERDICT_FILE, "Layer 3 verdict missing. Run Option 19 or 21 first."
+)
 
 # Health score aur grade extract karo
-score_match = re.search(r"OVERALL HEALTH SCORE\s*:\s*(\d+)\s*/\s*100\s*\[([A-Z]+)\]", health_text)
+score_match = re.search(
+    r"OVERALL HEALTH SCORE\s*:\s*(\d+)\s*/\s*100\s*\[([A-Z]+)\]", health_text
+)
 if score_match:
   score = int(score_match.group(1))
   grade = score_match.group(2)
@@ -41,7 +48,7 @@ html_content = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Vajra AI v0.2.2 — Security Dashboard</title>
+  <title>Vajra AI {html.escape(VERSION)} — Security Dashboard</title>
   <style>
     body {{
       font-family: 'Segoe UI', system-ui, sans-serif;
@@ -94,6 +101,7 @@ html_content = f"""<!DOCTYPE html>
       padding: 14px;
       border-radius: 8px;
       white-space: pre-wrap;
+      word-break: break-word;
       font-size: 13px;
       line-height: 1.5;
       color: #cbd5e1;
@@ -118,8 +126,8 @@ html_content = f"""<!DOCTYPE html>
   <div class="container">
     <div class="header">
       <div>
-        <h1 class="title">VAJRA AI v0.2.2 — Security Dashboard</h1>
-        <div class="meta">Local Endpoint &amp; AI Orchestration Snapshot</div>
+        <h1 class="title">VAJRA AI {html.escape(VERSION)} — Security Dashboard</h1>
+        <div class="meta">Local Endpoint &amp; AI Orchestration Snapshot (7 Endpoint Checks)</div>
       </div>
       <div class="meta">Generated: {html.escape(now)}</div>
     </div>
@@ -165,7 +173,7 @@ with open(OUT_HTML, "w", encoding="utf-8") as f:
   f.write(html_content)
 
 abs_path = os.path.abspath(OUT_HTML)
-print(f"=== VAJRA AI: Dashboard Generated ===")
+print(f"=== VAJRA AI {VERSION}: Dashboard Generated ===")
 print(f"File: {abs_path}")
 
 ans = input("Browser mein abhi kholna hai? (y/n): ").strip().lower()
