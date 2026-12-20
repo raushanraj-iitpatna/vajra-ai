@@ -18,3 +18,5 @@ chakravyuh/canary_state.json
 # Python Cache
 __pycache__/
 *.pyc
+desktop.ini
+Desktop.ini
