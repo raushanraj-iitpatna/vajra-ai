@@ -1,6 +1,6 @@
-# Vajra AI — Modular Local Security Suite (`v0.2.8`)
+# Vajra AI — Modular Local Security Suite (`v0.3.0`)
 
-Vajra AI is a lightweight, local-first Windows cybersecurity auditing and automation suite built with Python. It combines deterministic endpoint checks, unsupervised ML anomaly detection, deception traps, score trend tracking, desktop alerts, and a dark-mode HTML dashboard inside a single CLI console.
+Vajra AI is a lightweight, local-first Windows cybersecurity auditing and automation suite built with Python. It combines deterministic endpoint checks, unsupervised ML anomaly detection, deception traps, score trend tracking, desktop alerts, JSON/CSV exports, and a dark-mode HTML dashboard inside a single CLI console.
 
 ## Architecture (8 Core Engines + 3-Layer Pipeline)
 
