@@ -1,12 +1,14 @@
 from datetime import datetime
 import html
+import json
 import os
 import re
 import webbrowser
 
-VERSION = "v0.2.5"
+VERSION = "v0.2.7"
 HEALTH_FILE = "reports/health_report.txt"
 VERDICT_FILE = "reports/layer3_verdict.txt"
+HISTORY_FILE = "reports/score_history.json"
 OUT_HTML = "reports/vajra_dashboard.html"
 
 
@@ -17,12 +19,24 @@ def read_file(path, fallback):
     return f.read().strip()
 
 
+def load_history():
+  if not os.path.exists(HISTORY_FILE):
+    return []
+  try:
+    with open(HISTORY_FILE, "r", encoding="utf-8") as f:
+      data = json.load(f)
+      return data if isinstance(data, list) else []
+  except Exception:
+    return []
+
+
 health_text = read_file(
     HEALTH_FILE, "Health report missing. Run Option 10 or 21 first."
 )
 verdict_text = read_file(
     VERDICT_FILE, "Layer 3 verdict missing. Run Option 19 or 21 first."
 )
+history = load_history()
 
 # Health score aur grade extract karo
 score_match = re.search(
@@ -41,6 +55,51 @@ elif score >= 60:
   badge_color = "#f59e0b"
 else:
   badge_color = "#ef4444"
+
+# Trend aur History rows build karo
+if len(history) >= 2:
+  diff = history[-1]["score"] - history[-2]["score"]
+  if diff > 0:
+    trend_text = f"IMPROVED (+{diff} vs previous scan)"
+    trend_color = "#22c55e"
+  elif diff < 0:
+    trend_text = f"DROPPED ({diff} vs previous scan)"
+    trend_color = "#ef4444"
+  else:
+    trend_text = "STABLE (0 change vs previous scan)"
+    trend_color = "#38bdf8"
+elif len(history) == 1:
+  trend_text = "BASELINE (First recorded scan)"
+  trend_color = "#38bdf8"
+else:
+  trend_text = "No history yet (run Option 21 first)"
+  trend_color = "#94a3b8"
+
+history_rows = ""
+if history:
+  for item in reversed(history[-5:]):
+    ts = html.escape(str(item.get("timestamp", "-")))
+    sc = int(item.get("score", 0))
+    gr = html.escape(str(item.get("grade", "UNKNOWN")))
+    if sc >= 85:
+      c = "#22c55e"
+    elif sc >= 60:
+      c = "#f59e0b"
+    else:
+      c = "#ef4444"
+    history_rows += (
+        f"<tr>"
+        f"<td>{ts}</td>"
+        f"<td style='color:{c}; font-weight:700;'>{sc} / 100</td>"
+        f"<td><span class='pill' style='color:{c}; background:{c}22;'>{gr}</span></td>"
+        f"</tr>"
+    )
+else:
+  history_rows = (
+      "<tr><td colspan='3' style='color:#94a3b8;'>"
+      "No scan history found. Run Option 21 (run_all.py) once."
+      "</td></tr>"
+  )
 
 now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
@@ -80,6 +139,7 @@ html_content = f"""<!DOCTYPE html>
       align-items: center;
     }}
     .score-num {{ font-size: 42px; font-weight: 800; color: {badge_color}; }}
+    .trend {{ font-size: 13px; font-weight: 600; color: {trend_color}; margin-top: 6px; }}
     .grade {{
       background: {badge_color}22;
       color: {badge_color};
@@ -120,6 +180,19 @@ html_content = f"""<!DOCTYPE html>
       font-size: 13px;
     }}
     .eng span {{ color: #22c55e; font-weight: 700; float: right; }}
+    table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
+    th, td {{
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid #1e293b;
+    }}
+    th {{ color: #94a3b8; font-weight: 600; }}
+    .pill {{
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }}
   </style>
 </head>
 <body>
@@ -127,7 +200,7 @@ html_content = f"""<!DOCTYPE html>
     <div class="header">
       <div>
         <h1 class="title">VAJRA AI {html.escape(VERSION)} — Security Dashboard</h1>
-        <div class="meta">Local Endpoint &amp; AI Orchestration Snapshot (7 Endpoint Checks)</div>
+        <div class="meta">Local Endpoint &amp; AI Orchestration Snapshot (7 Endpoint Checks + Trend History)</div>
       </div>
       <div class="meta">Generated: {html.escape(now)}</div>
     </div>
@@ -136,6 +209,7 @@ html_content = f"""<!DOCTYPE html>
       <div>
         <div class="meta">OVERALL HEALTH SCORE</div>
         <div class="score-num">{score} / 100</div>
+        <div class="trend">{html.escape(trend_text)}</div>
       </div>
       <div class="grade">{html.escape(grade)}</div>
     </div>
@@ -152,6 +226,22 @@ html_content = f"""<!DOCTYPE html>
         <div class="eng">Sanjeevani (Patch)<span>ACTIVE</span></div>
         <div class="eng">Identity &amp; Cloud<span>ACTIVE</span></div>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Score History (Last 5 Scans)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Score</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {history_rows}
+        </tbody>
+      </table>
     </div>
 
     <div class="card">
