@@ -1,0 +1,34 @@
+# Changelog
+
+All notable changes to **Vajra AI** are documented in this file.
+
+## [v0.3.3] — 2026-12-20
+### Added
+- `guard/staged_scan.py`: Shift-Left Git staged secret scanner blocking API keys, tokens, private keys, and hardcoded passwords before commit.
+- `guard/install_hook.py`: Automated local `pre-commit` hook installer/manager (`--status`, `--remove`).
+- Expanded `eval/smoke_test.py` (`v0.2`) to verify `staged_scan.py` and `install_hook.py` in CI.
+
+## [v0.3.2] — 2026-12-20
+### Added
+- Upgraded `guard/prompt_shield.py` (`v0.2`) with stronger prompt injection, jailbreak, and DLP rules (`SAFE` / `WARN` / `BLOCK` scoring).
+- `guard/redact.py`: Non-destructive PII/secret masker creating `.redacted` copies (Option 27).
+- `eval/smoke_test.py`: Automated syntax, self-test, and JSON integrity verifier.
+- `.github/workflows/smoke_test.yml`: GitHub Actions CI running on every push and pull request to `main`.
+
+## [v0.3.1] — 2026-12-20
+### Added
+- `alert_notify.py` (`v0.2`): Added `--test` drill mode and `--clear` cleanup mode for desktop alerts.
+
+## [v0.3.0] — 2026-12-20
+### Added
+- `export_report.py`: Structured JSON snapshot (`reports/vajra_snapshot.json`) and Excel-ready CSV history (`reports/vajra_history.csv`) exporter (Option 26).
+
+## [v0.2.9] — 2026-12-20
+### Added
+- `recon/smb_audit.py`: Read-only Port 445, `LanmanServer`, SMBv1, and Firewall SMB rule auditor (Option 25).
+- Recent Security Alerts card inside `dashboard_gen.py`.
+
+## [v0.2.8] — 2026-12-20
+### Added
+- `alert_notify.py` (`v0.1`): Threshold/tamper logger (`reports/alerts.log`) and non-blocking Windows desktop notification (Stage 6 of `run_all.py`).
+- Rolling score history & trend tracker (`score_tracker.py`) and dashboard history table.
