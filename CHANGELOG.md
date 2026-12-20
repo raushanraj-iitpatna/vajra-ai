@@ -2,6 +2,19 @@
 
 All notable changes to **Vajra AI** are documented in this file.
 
+## [v0.4.0] — 2026-12-20
+### Added
+- `kavach/services_audit.py`: Read-only non-Windows services auditor checking risky binary paths and unquoted service paths with spaces, with `--test` self-test (Option 34).
+- Expanded `eval/smoke_test.py` (`v0.7`) to verify `admin_audit.py`, `firewall_rules_audit.py`, and `services_audit.py` syntax and self-tests in CI.
+
+## [v0.3.9] — 2026-12-20
+### Added
+- `recon/firewall_rules_audit.py`: Read-only enabled inbound allow firewall rules auditor using bulk hashtable lookup, checking high-risk ports and overly broad `Any`/`Public` rules (Option 33).
+
+## [v0.3.8] — 2026-12-20
+### Added
+- `identity/admin_audit.py`: Read-only local `Administrators` group auditor flagging unexpected extra admin accounts (Option 32).
+
 ## [v0.3.7] — 2026-12-20
 ### Added
 - `kavach/sched_audit.py`: Read-only Windows Scheduled Task persistence auditor checking non-Microsoft active tasks for risky paths and suspicious command flags, with `--test` self-test (Option 31).

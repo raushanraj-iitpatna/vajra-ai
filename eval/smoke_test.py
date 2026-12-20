@@ -4,7 +4,7 @@ import py_compile
 import subprocess
 import sys
 
-VERSION = "v0.6"
+VERSION = "v0.7"
 
 REQUIRED_FILES = [
     "vajra.py",
@@ -21,9 +21,12 @@ REQUIRED_FILES = [
     "recon/smb_audit.py",
     "recon/process_audit.py",
     "recon/dns_audit.py",
+    "recon/firewall_rules_audit.py",
     "kavach/defender_check.py",
     "kavach/hosts_audit.py",
     "kavach/sched_audit.py",
+    "kavach/services_audit.py",
+    "identity/admin_audit.py",
     "sanjeevani/auto_remediate.py",
 ]
 
@@ -35,6 +38,9 @@ SELF_TESTS = [
     ("Kavach Hosts Auditor", [sys.executable, "kavach/hosts_audit.py", "--test"]),
     ("Recon DNS Auditor", [sys.executable, "recon/dns_audit.py", "--test"]),
     ("Kavach Scheduled Task Auditor", [sys.executable, "kavach/sched_audit.py", "--test"]),
+    ("Identity Local Admins Auditor", [sys.executable, "identity/admin_audit.py", "--test"]),
+    ("Recon Firewall Rules Auditor", [sys.executable, "recon/firewall_rules_audit.py", "--test"]),
+    ("Kavach Services Auditor", [sys.executable, "kavach/services_audit.py", "--test"]),
 ]
 
 OPTIONAL_JSON_FILES = [
@@ -45,7 +51,7 @@ OPTIONAL_JSON_FILES = [
 
 def main():
   print("=" * 56)
-  print(f"   VAJRA AI — DAY 63 SMOKE TEST SUITE ({VERSION})")
+  print(f"   VAJRA AI — DAY 67 SMOKE TEST SUITE ({VERSION})")
   print("=" * 56)
 
   passed = 0
