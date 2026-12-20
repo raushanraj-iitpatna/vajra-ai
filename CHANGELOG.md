@@ -2,6 +2,16 @@
 
 All notable changes to **Vajra AI** are documented in this file.
 
+## [v0.3.6] — 2026-12-20
+### Added
+- `recon/dns_audit.py`: Read-only IPv4 DNS server classifier and local DNS cache auditor with `--test` self-test (Option 30).
+- Expanded `eval/smoke_test.py` (`v0.5`) to verify `recon/dns_audit.py` syntax and self-test in CI.
+
+## [v0.3.5] — 2026-12-20
+### Added
+- `kavach/hosts_audit.py`: Read-only Windows `hosts` file hijack and local DNS tampering auditor with `--test` self-test (Option 29).
+- Expanded `eval/smoke_test.py` (`v0.4`) to verify `kavach/hosts_audit.py` syntax and self-test in CI.
+
 ## [v0.3.4] — 2026-12-20
 ### Added
 - `recon/process_audit.py`: Read-only running process and risky execution path auditor (`Temp`, `Downloads`, `Public`, `Recycle.Bin`) with `--test` self-test (Option 28).

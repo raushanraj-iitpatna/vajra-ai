@@ -1,8 +1,8 @@
-# Vajra AI — Modular Local Security Suite (`v0.3.5`)
+# Vajra AI — Modular Local Security Suite (`v0.3.6`)
 
 ![Vajra AI Smoke Test](https://github.com/raushanraj-iitpatna/vajra-ai/actions/workflows/smoke_test.yml/badge.svg)
 
-Vajra AI is a lightweight, local-first Windows cybersecurity auditing and automation suite built with Python. It combines deterministic endpoint checks, unsupervised ML anomaly detection, deception traps, score trend tracking, desktop alerts, JSON/CSV exports, prompt/DLP shielding, data redaction, Shift-Left Git secret scanning, running process path auditing, `hosts` file hijack auditing, and a dark-mode HTML dashboard inside a single CLI console.
+Vajra AI is a lightweight, local-first Windows cybersecurity auditing and automation suite built with Python. It combines deterministic endpoint checks, unsupervised ML anomaly detection, deception traps, score trend tracking, desktop alerts, JSON/CSV exports, prompt/DLP shielding, data redaction, Shift-Left Git secret scanning, running process path auditing, `hosts` file hijack auditing, DNS & cache auditing, and a dark-mode HTML dashboard inside a single CLI console.
 
 ## Architecture (8 Core Engines + 3-Layer Pipeline)
 
