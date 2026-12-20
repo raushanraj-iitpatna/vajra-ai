@@ -4,15 +4,16 @@ import sys
 import time
 
 PIPELINE = [
-    ("1/5 Unified Health Report", "health_report.py"),
-    ("2/5 Hybrid Verdict (L1+L2)", "netpulse/hybrid_verdict.py"),
-    ("3/5 Layer 3 Auto-Analyst", "netpulse/ai_analyst.py"),
-    ("4/5 Benchmark Eval (40x)", "eval/benchmark.py"),
-    ("5/5 Score History Tracker", "score_tracker.py"),
+    ("1/6 Unified Health Report", "health_report.py"),
+    ("2/6 Hybrid Verdict (L1+L2)", "netpulse/hybrid_verdict.py"),
+    ("3/6 Layer 3 Auto-Analyst", "netpulse/ai_analyst.py"),
+    ("4/6 Benchmark Eval (40x)", "eval/benchmark.py"),
+    ("5/6 Score History Tracker", "score_tracker.py"),
+    ("6/6 Alert Notifier", "alert_notify.py"),
 ]
 
 print("=" * 56)
-print("   VAJRA AI v0.2.7 — ONE-CLICK FULL SCAN PIPELINE")
+print("   VAJRA AI v0.2.8 — ONE-CLICK FULL SCAN PIPELINE")
 print(f"   Started: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 print("=" * 56)
 
@@ -34,7 +35,7 @@ total_time = time.time() - start_total
 print("\n" + "=" * 56)
 print(f"   PIPELINE COMPLETE in {total_time:.1f}s")
 if not failed:
-  print("   Status: ALL 5 STAGES PASSED")
+  print("   Status: ALL 6 STAGES PASSED")
 else:
   print(f"   Status: {len(failed)} stage(s) failed -> {', '.join(failed)}")
 print(
