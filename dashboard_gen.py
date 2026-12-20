@@ -5,10 +5,11 @@ import os
 import re
 import webbrowser
 
-VERSION = "v0.2.7"
+VERSION = "v0.2.9"
 HEALTH_FILE = "reports/health_report.txt"
 VERDICT_FILE = "reports/layer3_verdict.txt"
 HISTORY_FILE = "reports/score_history.json"
+ALERT_LOG = "reports/alerts.log"
 OUT_HTML = "reports/vajra_dashboard.html"
 
 
@@ -30,6 +31,17 @@ def load_history():
     return []
 
 
+def load_recent_alerts(limit=5):
+  if not os.path.exists(ALERT_LOG):
+    return []
+  try:
+    with open(ALERT_LOG, "r", encoding="utf-8", errors="ignore") as f:
+      lines = [line.strip() for line in f.readlines() if line.strip()]
+    return lines[-limit:]
+  except Exception:
+    return []
+
+
 health_text = read_file(
     HEALTH_FILE, "Health report missing. Run Option 10 or 21 first."
 )
@@ -37,6 +49,7 @@ verdict_text = read_file(
     VERDICT_FILE, "Layer 3 verdict missing. Run Option 19 or 21 first."
 )
 history = load_history()
+recent_alerts = load_recent_alerts(5)
 
 # Health score aur grade extract karo
 score_match = re.search(
@@ -99,6 +112,17 @@ else:
       "<tr><td colspan='3' style='color:#94a3b8;'>"
       "No scan history found. Run Option 21 (run_all.py) once."
       "</td></tr>"
+  )
+
+# Alert History HTML
+if recent_alerts:
+  alerts_html = "<ul class='alert-list'>" + "".join(
+      f"<li>{html.escape(line)}</li>" for line in reversed(recent_alerts)
+  ) + "</ul>"
+else:
+  alerts_html = (
+      "<div class='ok-box'>[CLEAN] No security alerts logged in "
+      "<code>reports/alerts.log</code>.</div>"
   )
 
 now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
@@ -193,6 +217,29 @@ html_content = f"""<!DOCTYPE html>
       font-size: 11px;
       font-weight: 700;
     }}
+    .alert-list {{
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }}
+    .alert-list li {{
+      background: #ef444418;
+      border: 1px solid #ef444444;
+      color: #fecaca;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 8px;
+      word-break: break-word;
+    }}
+    .ok-box {{
+      background: #22c55e14;
+      border: 1px solid #22c55e44;
+      color: #bbf7d0;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+    }}
   </style>
 </head>
 <body>
@@ -200,7 +247,7 @@ html_content = f"""<!DOCTYPE html>
     <div class="header">
       <div>
         <h1 class="title">VAJRA AI {html.escape(VERSION)} — Security Dashboard</h1>
-        <div class="meta">Local Endpoint &amp; AI Orchestration Snapshot (7 Endpoint Checks + Trend History)</div>
+        <div class="meta">Local Endpoint &amp; AI Orchestration Snapshot (7 Checks + Trend + Alerts)</div>
       </div>
       <div class="meta">Generated: {html.escape(now)}</div>
     </div>
@@ -218,7 +265,7 @@ html_content = f"""<!DOCTYPE html>
       <h2>8 Core Engines Status</h2>
       <div class="engines">
         <div class="eng">NetPulse (L1/L2)<span>ACTIVE</span></div>
-        <div class="eng">Recon (Ports)<span>ACTIVE</span></div>
+        <div class="eng">Recon (Ports/SMB)<span>ACTIVE</span></div>
         <div class="eng">Kavach (FIM/Boot)<span>ACTIVE</span></div>
         <div class="eng">Chakravyuh (Traps)<span>ACTIVE</span></div>
         <div class="eng">Vajra Guard (DLP)<span>ACTIVE</span></div>
@@ -226,6 +273,11 @@ html_content = f"""<!DOCTYPE html>
         <div class="eng">Sanjeevani (Patch)<span>ACTIVE</span></div>
         <div class="eng">Identity &amp; Cloud<span>ACTIVE</span></div>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Recent Security Alerts (Last 5)</h2>
+      {alerts_html}
     </div>
 
     <div class="card">
