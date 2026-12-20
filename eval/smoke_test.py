@@ -4,7 +4,7 @@ import py_compile
 import subprocess
 import sys
 
-VERSION = "v0.2"
+VERSION = "v0.3"
 
 REQUIRED_FILES = [
     "vajra.py",
@@ -19,6 +19,7 @@ REQUIRED_FILES = [
     "guard/staged_scan.py",
     "guard/install_hook.py",
     "recon/smb_audit.py",
+    "recon/process_audit.py",
     "kavach/defender_check.py",
     "sanjeevani/auto_remediate.py",
 ]
@@ -27,6 +28,7 @@ SELF_TESTS = [
     ("Vajra Guard Prompt Shield", [sys.executable, "guard/prompt_shield.py", "--test"]),
     ("Vajra Guard Data Redactor", [sys.executable, "guard/redact.py", "--test"]),
     ("Vajra Guard Staged Scanner", [sys.executable, "guard/staged_scan.py", "--test"]),
+    ("Recon Process Auditor", [sys.executable, "recon/process_audit.py", "--test"]),
 ]
 
 OPTIONAL_JSON_FILES = [
@@ -37,7 +39,7 @@ OPTIONAL_JSON_FILES = [
 
 def main():
   print("=" * 56)
-  print(f"   VAJRA AI — DAY 54 SMOKE TEST SUITE ({VERSION})")
+  print(f"   VAJRA AI — DAY 57 SMOKE TEST SUITE ({VERSION})")
   print("=" * 56)
 
   passed = 0

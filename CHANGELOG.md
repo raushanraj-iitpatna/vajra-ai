@@ -2,6 +2,11 @@
 
 All notable changes to **Vajra AI** are documented in this file.
 
+## [v0.3.4] — 2026-12-20
+### Added
+- `recon/process_audit.py`: Read-only running process and risky execution path auditor (`Temp`, `Downloads`, `Public`, `Recycle.Bin`) with `--test` self-test (Option 28).
+- Expanded `eval/smoke_test.py` (`v0.3`) to verify `recon/process_audit.py` syntax and self-test in CI.
+
 ## [v0.3.3] — 2026-12-20
 ### Added
 - `guard/staged_scan.py`: Shift-Left Git staged secret scanner blocking API keys, tokens, private keys, and hardcoded passwords before commit.
