@@ -19,7 +19,7 @@ def check_firewall():
 
 def show_menu():
   print("\n" + "=" * 50)
-  print("        VAJRA AI v0.3.5 — UNIFIED CONSOLE")
+  print("        VAJRA AI v0.3.7 — UNIFIED CONSOLE")
   print("=" * 50)
   print("  1.  Live Network Monitor   (NetPulse v0.05)")
   print("  2.  Log Risk Analyzer      (analyzer.py)")
@@ -50,13 +50,15 @@ def show_menu():
   print("  27. Data Redactor / Masker (guard/redact.py)")
   print("  28. Process & Path Audit   (recon/process_audit.py)")
   print("  29. Hosts File Audit       (kavach/hosts_audit.py)")
+  print("  30. DNS & Cache Audit      (recon/dns_audit.py)")
+  print("  31. Scheduled Task Audit   (kavach/sched_audit.py)")
   print("  0.  Exit")
   print("=" * 50)
 
 
 while True:
   show_menu()
-  choice = input("Select option (0-29): ").strip()
+  choice = input("Select option (0-31): ").strip()
 
   if choice == "1":
     run_script("netpulse/netpulse.py")
@@ -116,8 +118,12 @@ while True:
     run_script("recon/process_audit.py")
   elif choice == "29":
     run_script("kavach/hosts_audit.py")
+  elif choice == "30":
+    run_script("recon/dns_audit.py")
+  elif choice == "31":
+    run_script("kavach/sched_audit.py")
   elif choice == "0":
     print("\nVajra AI closed. Stay sharp!")
     break
   else:
-    print("\nInvalid option! Please enter a number from 0 to 29.")
+    print("\nInvalid option! Please enter a number from 0 to 31.")
