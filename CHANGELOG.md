@@ -2,6 +2,11 @@
 
 All notable changes to **Vajra AI** are documented in this file.
 
+## [v0.3.7] — 2026-12-20
+### Added
+- `kavach/sched_audit.py`: Read-only Windows Scheduled Task persistence auditor checking non-Microsoft active tasks for risky paths and suspicious command flags, with `--test` self-test (Option 31).
+- Expanded `eval/smoke_test.py` (`v0.6`) to verify `kavach/sched_audit.py` syntax and self-test in CI.
+
 ## [v0.3.6] — 2026-12-20
 ### Added
 - `recon/dns_audit.py`: Read-only IPv4 DNS server classifier and local DNS cache auditor with `--test` self-test (Option 30).
