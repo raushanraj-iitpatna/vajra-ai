@@ -2,6 +2,7 @@ from datetime import datetime
 import os
 import re
 import subprocess
+import sys
 
 HEALTH_FILE = "reports/health_report.txt"
 ALERT_LOG = "reports/alerts.log"
@@ -41,8 +42,38 @@ def log_alert(now, score, grade, reasons):
     f.write(line)
 
 
+def run_test_alert():
+  now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+  print("=== VAJRA AI: Alert Test Mode ===\n")
+  reasons = ["[TEST] Simulated low score (55/100)", "[TEST] Canary trap drill"]
+  log_alert(now, 55, "CRITICAL", reasons)
+  print(f"[TEST ALERT LOGGED] Check: {ALERT_LOG}")
+  print("Sending Windows desktop notification...")
+  show_windows_notification(
+      "Vajra AI — TEST ALERT",
+      "Yeh sirf ek test notification hai. Alert system sahi kaam kar raha hai!",
+  )
+  print("[DONE] Ab 'python dashboard_gen.py' chala kar red alert box dekh sakte ho.")
+  print("       Test hatane ke liye chalao: python alert_notify.py --clear")
+
+
+def clear_alerts():
+  if os.path.exists(ALERT_LOG):
+    os.remove(ALERT_LOG)
+    print(f"[CLEAN] '{ALERT_LOG}' delete kar diya gaya.")
+  else:
+    print("[INFO] Koi alert log nahi mila — already clean.")
+
+
 def main():
-  print("=== VAJRA AI: Alert Notifier v0.1 ===\n")
+  if "--test" in sys.argv:
+    run_test_alert()
+    return
+  if "--clear" in sys.argv:
+    clear_alerts()
+    return
+
+  print("=== VAJRA AI: Alert Notifier v0.2 ===\n")
   if not os.path.exists(HEALTH_FILE):
     print("[ERROR] health_report.txt nahi mili. Pehle Option 10 ya 21 chalao.")
     return
